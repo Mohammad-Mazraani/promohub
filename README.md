@@ -1,58 +1,272 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PromoHub — Developer Setup Guide
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Multi-vendor promotions web app · Laravel 13 · Breeze (Blade) · MySQL 8.0 · Tailwind
 
-## About Laravel
+This guide gets a new laptop from zero to a running PromoHub in about 30–45 minutes.
+**Every team member must complete it and tick the checklist at the end (Sprint 2 exit criterion).**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 0. Required versions (everyone uses the same)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Tool | Version | Check with |
+|---|---|---|
+| PHP | 8.4 (minimum 8.3 — Laravel 13 requirement) | `php -v` |
+| Composer | 2.x | `composer -V` |
+| Node.js | current LTS | `node -v` / `npm -v` |
+| MySQL | 8.0 | `mysql --version` |
+| Git | latest | `git --version` |
+| Editor | VS Code (latest) | — |
+| DB viewer | MySQL Workbench | — |
 
-## Learning Laravel
+> If you change a version for the team, update this table in the same PR.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 1. Install the tools (Windows 11)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **Git** — install from git-scm.com, then in PowerShell:
+   ```powershell
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   git config --global core.autocrlf true
+   ```
+2. **Laravel Herd** (free) — install from herd.laravel.com. It provides PHP, Composer and the `laravel` installer.
+   In Herd → *PHP*, select **8.4** as the global version.
+   Install **Node.js LTS** from nodejs.org if `node -v` doesn't work.
+3. **MySQL Community Server 8.0** — install from dev.mysql.com.
+   **Write down the root password you choose** — there is no default and it can't be recovered.
+   Keep the default port **3306**. The Windows service is called **MySQL80**.
+4. **MySQL Workbench** — install from dev.mysql.com/downloads/workbench (install the Visual C++ Redistributable first if asked).
+5. **VS Code** — install from code.visualstudio.com.
 
-## Agentic Development
+Make MySQL start with Windows (PowerShell **as Administrator**):
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+Set-Service MySQL80 -StartupType Automatic
+Start-Service MySQL80
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Close and reopen PowerShell, then verify everything:
 
-## Contributing
+```powershell
+php -v; composer -V; node -v; npm -v; git --version; Get-Service MySQL80
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+If a command is "not recognized", restart the computer (PATH refresh) and try again.
+If Composer downloads time out on a slow connection:
 
-## Code of Conduct
+```powershell
+composer config --global process-timeout 2000
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 2. VS Code extensions
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The repo contains `.vscode/extensions.json`, so VS Code will prompt you to install these when you open the folder:
 
-## License
+| Extension | Purpose |
+|---|---|
+| Laravel (official) | Blade, routes, views, config autocomplete |
+| PHP Intelephense | PHP autocomplete & error detection |
+| Tailwind CSS IntelliSense | Tailwind class suggestions |
+| DotENV | `.env` highlighting |
+| EditorConfig | Same indentation/line endings for everyone |
+| GitLens *(optional)* | Git history inline |
+| Antigravity / GitHub Copilot *(optional)* | AI assistant — the project ships Laravel Boost guidelines for both |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 3. Get the project running
+
+### 3.1 Clone
+
+Clone **inside the Herd folder** so the site is served automatically:
+
+```powershell
+cd $HOME\Herd
+git clone <REPO-URL> promohub
+cd promohub
+git checkout develop
+code .
+```
+
+From here, use the VS Code terminal (**Ctrl + `**).
+
+### 3.2 Install dependencies
+
+```powershell
+composer install
+npm install
+```
+
+### 3.3 Environment file
+
+```powershell
+copy .env.example .env
+php artisan key:generate
+```
+
+### 3.4 Create the database (MySQL Workbench)
+
+1. Open Workbench → click **Local instance MySQL80** → enter your root password.
+2. In the **Query 1** tab, paste and run with **Ctrl + Enter**:
+   ```sql
+   CREATE DATABASE promohub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+3. Click the refresh icon in the **Schemas** panel — `promohub` appears.
+
+> `utf8mb4` is required for Arabic text (EN/AR/FR localization).
+
+### 3.5 Edit `.env`
+
+```dotenv
+APP_NAME=PromoHub
+APP_URL=http://promohub.test
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=promohub
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+
+MAIL_MAILER=log
+```
+
+`MAIL_MAILER=log` means verification and password-reset emails are written to
+`storage/logs/laravel.log` instead of being sent — open that file and copy the link.
+
+### 3.6 Migrate, seed, build
+
+```powershell
+php artisan config:clear
+php artisan migrate --seed
+php artisan storage:link
+npm run dev
+```
+
+Leave `npm run dev` running in its own terminal while you work.
+
+### 3.7 Open the site
+
+- Inside `~\Herd`: **http://promohub.test**
+- Elsewhere: run `php artisan serve` in another terminal and open **http://127.0.0.1:8000**
+
+---
+
+## 4. Test accounts (from the seeders)
+
+Available once the Sprint 2 role seeders are merged. Development only.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | _to be filled by the seeder author_ | |
+| Vendor | | |
+| Client | | |
+| Delivery Manager | | |
+
+---
+
+## 5. Daily workflow
+
+```powershell
+git checkout develop
+git pull
+composer install        # if composer.lock changed
+npm install             # if package-lock.json changed
+php artisan migrate     # if new migrations arrived
+git checkout -b feature/PH-123-short-description
+```
+
+Before opening a Pull Request into `develop`:
+
+```powershell
+./vendor/bin/pint       # format PHP code
+php artisan test        # all tests must pass
+```
+
+Branch naming: `feature/PH-<jira#>-desc`, `fix/PH-<jira#>-desc`, `docs/...`.
+Never push directly to `main` or `develop`.
+
+### Resetting your local database
+
+```powershell
+php artisan migrate:fresh --seed
+```
+
+⚠️ Deletes all local data. Never run against a shared or production database.
+
+---
+
+## 6. Team rules
+
+- **Never commit `.env`** (it holds passwords). Commit changes to `.env.example` instead.
+- Every new setting added to `.env` must also be added to `.env.example` with a dummy value.
+- All user-facing text goes through `__()` — no hard-coded strings in Blade views.
+- Don't edit a migration that is already merged into `develop`; create a new migration.
+- Keep versions in section 0 identical across all laptops.
+- Only Mohammad merges into `main`, at the end of each sprint, via a PR from `develop`.
+---
+
+## 7. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Workbench: `Access denied for user 'root'@'localhost'` | Wrong password. Clear the saved one (right-click connection → Edit Connection → Clear) and retype; if forgotten, see "Reset the MySQL root password" below |
+| Workbench: `Unable to connect to localhost:3306` | MySQL isn't running → `Start-Service MySQL80` (PowerShell as Administrator) |
+| Workbench freezes ("Not Responding") when starting the server | Wait a minute; otherwise end it in Task Manager and use `Start-Service MySQL80` instead |
+| `could not find driver` | `php -v` isn't Herd's PHP, or `pdo_mysql` is disabled in Herd |
+| `SQLSTATE[HY000] [1045] Access denied` | Wrong `DB_USERNAME` / `DB_PASSWORD` in `.env` |
+| `SQLSTATE[HY000] [2002]` connection refused | MySQL service not running |
+| `Unknown database 'promohub'` | Step 3.4 not done |
+| `No application encryption key` | `php artisan key:generate` |
+| Page has no styling / `Vite manifest not found` | Run `npm run dev` (or `npm run build`) |
+| Changes to `.env` not applied | `php artisan config:clear` |
+| Uploaded images don't show | `php artisan storage:link` |
+| `promohub.test` doesn't load | Project isn't inside `~\Herd`, or Herd isn't running — use `php artisan serve` |
+
+### Reset the MySQL root password (PowerShell as Administrator)
+
+```powershell
+Stop-Service MySQL80
+Set-Content -Path C:\mysql-init.txt -Value "ALTER USER 'root'@'localhost' IDENTIFIED BY 'YourNewPassword';"
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe" --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" --init-file=C:\mysql-init.txt --console
+```
+
+Wait for `ready for connections`, press **Ctrl + C**, then:
+
+```powershell
+Start-Service MySQL80
+Remove-Item C:\mysql-init.txt
+```
+
+---
+
+## 8. Setup checklist (each member adds their ✔ in their first PR)
+
+| Member | Tools verified | `migrate --seed` OK | Logged in as all 4 roles | Language switch works |
+|---|---|---|---|---|
+| Mohammad Mazraani | ☐ | ☐ | ☐ | ☐ |
+| Batoul Jradi | ☐ | ☐ | ☐ | ☐ |
+| Batoul Krayem | ☐ | ☐ | ☐ | ☐ |
+| Ghada Almasri | ☐ | ☐ | ☐ | ☐ |
+| Rana Issa | ☐ | ☐ | ☐ | ☐ |
+
+The last two columns become possible once Sprint 2 (roles, seeders, language switcher) is merged.
+
+---
+
+## Appendix — How the project was created (reference only, done once)
+
+```powershell
+cd $HOME\Herd
+laravel new promohub          # starter kit: None · testing: Pest · DB: MySQL · Boost: yes (Herd, Antigravity/Copilot)
+cd promohub
+composer require laravel/breeze --dev
+php artisan breeze:install blade    # Blade with Alpine · dark mode: no · Pest
+npm install
+npm run build
+php artisan migrate
+```
