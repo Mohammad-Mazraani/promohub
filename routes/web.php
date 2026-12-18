@@ -7,9 +7,33 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+// Breeze sends everyone to /dashboard after login.
+// This sends each role on to its own dashboard.
+use Illuminate\Http\Request;   // add this at the top, under the other "use" lines
+
+Route::get('/dashboard', function (Request $request) {
+    return match ($request->user()->role->value) {
+        'admin'    => redirect()->route('admin.dashboard'),
+        'vendor'   => redirect()->route('vendor.dashboard'),
+        'delivery' => redirect()->route('delivery.dashboard'),
+        default    => redirect()->route('client.dashboard'),
+    };
 })->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+});
+
+Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
+    Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
+});
+
+Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
+    Route::view('/dashboard', 'client.dashboard')->name('dashboard');
+});
+
+Route::middleware(['auth', 'verified', 'role:delivery'])->prefix('delivery')->name('delivery.')->group(function () {
+    Route::view('/dashboard', 'delivery.dashboard')->name('dashboard');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
