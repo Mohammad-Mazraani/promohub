@@ -40,7 +40,7 @@
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+            <a class="underline text-sm text-muted hover:text-ink rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 
@@ -49,7 +49,7 @@
             </x-primary-button>
         </div>
     </form>
-    <p class="mt-6 text-center text-sm text-gray-600">
+    <p class="mt-6 text-center text-sm text-muted">
         {{ __('Want to sell on PromoHub?') }}
         <a href="{{ route('vendor.register') }}" class="underline">{{ __('Register as a vendor') }}</a>
     </p>

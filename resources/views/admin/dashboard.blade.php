@@ -1,13 +1,19 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">{{ __('Admin dashboard') }}</h2>
-    </x-slot>
+<x-layouts.admin :title="__('Admin dashboard')">
+    <x-ui.page-header :title="__('Platform overview')" :subtitle="__('Welcome, :name', ['name' => auth()->user()->name])" />
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow-sm sm:rounded-lg">
-                {{ __('Welcome, :name', ['name' => auth()->user()->name]) }}
-            </div>
-        </div>
+    @php
+        $pendingVendors = \App\Models\Vendor::where('status', 'pending')->count();
+    @endphp
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <x-ui.stat :label="__('Users')" :value="\App\Models\User::count()" icon="users" />
+        <x-ui.stat :label="__('Approved vendors')" :value="\App\Models\Vendor::where('status', 'approved')->count()" icon="store"
+                   :hint="$pendingVendors ? __(':count waiting for approval', ['count' => $pendingVendors]) : null" hint-tone="warning" />
+        <x-ui.stat :label="__('Live promotions')" :value="\App\Models\Promotion::visible()->count()" icon="tag" />
+        <x-ui.stat :label="__('Orders')" :value="\App\Models\Order::count()" icon="package" />
     </div>
-</x-app-layout>
+
+    <x-ui.card :title="__('Reports')">
+        <p class="text-muted">{{ __('Sales, best vendors and top promotions will appear here in Sprint 4.') }}</p>
+    </x-ui.card>
+</x-layouts.admin>
