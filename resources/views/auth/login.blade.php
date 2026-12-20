@@ -44,4 +44,8 @@
             </x-primary-button>
         </div>
     </form>
+    <p class="mt-6 text-center text-sm text-gray-600">
+        {{ __('Want to sell on PromoHub?') }}
+        <a href="{{ route('vendor.register') }}" class="underline">{{ __('Register as a vendor') }}</a>
+    </p>
 </x-guest-layout>
