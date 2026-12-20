@@ -1,0 +1,36 @@
+@props(['promotion'])
+
+{{-- One promotion in a grid (home, catalogue, shop page). Expects ->vendor and ->category loaded. --}}
+<article {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-sm']) }}>
+    <div class="relative">
+        @if ($promotion->image_path)
+            <img src="{{ asset('storage/'.$promotion->image_path) }}" alt="" class="h-[180px] w-full object-cover">
+        @else
+            <div class="flex h-[180px] items-center justify-center bg-primary-soft text-primary-strong">
+                <x-ui.icon name="tag" class="h-12 w-12" />
+            </div>
+        @endif
+        <span class="absolute start-3 top-3 rounded-ui bg-hot px-2 py-1 font-display text-[15px] font-bold text-white dark:bg-primary dark:text-on-primary">-{{ $promotion->discount_percent }}%</span>
+        <span class="absolute bottom-2.5 end-2.5 flex items-center gap-1 rounded-ui bg-surface/90 px-2 py-0.5 text-xs font-semibold text-ink">
+            <x-ui.icon name="clock" class="h-3 w-3" />
+            {{ __('Ends :when', ['when' => $promotion->end_date->diffForHumans()]) }}
+        </span>
+    </div>
+
+    <div class="flex flex-col gap-2.5 p-4">
+        <div class="flex justify-between gap-2 text-xs text-muted">
+            <span>{{ $promotion->vendor?->shop_name }}</span>
+            <span>{{ $promotion->category?->name }}</span>
+        </div>
+        <a href="#" class="min-h-[40px] text-[15px] font-semibold leading-snug text-ink hover:text-primary-strong">{{ $promotion->title }}</a>
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-baseline gap-2">
+                <span class="font-display text-[22px] font-bold text-ink dark:text-primary">${{ number_format($promotion->sale_price, 2) }}</span>
+                <span class="text-[13px] text-muted line-through">${{ number_format($promotion->original_price, 2) }}</span>
+            </div>
+            <x-ui.button variant="secondary" size="sm" disabled title="{{ __('Cart comes in Sprint 3') }}">
+                <x-ui.icon name="plus" class="h-4 w-4" />{{ __('Add') }}
+            </x-ui.button>
+        </div>
+    </div>
+</article>

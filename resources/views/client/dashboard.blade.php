@@ -1,13 +1,15 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">{{ __('Client dashboard') }}</h2>
-    </x-slot>
+<x-layouts.client :title="__('My account')">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-8">
+        <x-ui.page-header :title="__('Welcome, :name', ['name' => auth()->user()->name])" :subtitle="__('Your orders, invoices and deliveries in one place.')">
+            <x-slot:actions>
+                <x-ui.button href="{{ url('/') }}">{{ __('Browse deals') }}<x-ui.icon name="arrow-right" class="h-4 w-4" /></x-ui.button>
+            </x-slot:actions>
+        </x-ui.page-header>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow-sm sm:rounded-lg">
-                {{ __('Welcome, :name', ['name' => auth()->user()->name]) }}
-            </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+            <x-ui.stat :label="__('Orders')" :value="auth()->user()->orders()->count()" icon="package" />
+            <x-ui.stat :label="__('In cart')" :value="auth()->user()->cartItems()->sum('quantity')" icon="cart" />
+            <x-ui.stat :label="__('Waiting for delivery')" :value="auth()->user()->orders()->where('status', 'pending')->count()" icon="truck" />
         </div>
     </div>
-</x-app-layout>
+</x-layouts.client>

@@ -1,17 +1,15 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">{{ __('Vendor dashboard') }}</h2>
-    </x-slot>
+<x-layouts.vendor :title="__('Vendor dashboard')">
+    @php $shop = auth()->user()->vendor; @endphp
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 shadow-sm sm:rounded-lg">
-                @if (auth()->user()->vendor?->isApproved())
-                    {{ __('Welcome, :name', ['name' => auth()->user()->name]) }}
-                @else
-                    {{ __('Your shop is waiting for admin approval.') }}
-                @endif
-            </div>
+    <x-ui.page-header :title="$shop?->shop_name ?? __('Vendor dashboard')" :subtitle="__('Welcome, :name', ['name' => auth()->user()->name])" />
+
+    @if ($shop?->isApproved())
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <x-ui.stat :label="__('My promotions')" :value="$shop->promotions()->count()" icon="tag" />
+            <x-ui.stat :label="__('Live now')" :value="$shop->promotions()->visible()->count()" icon="clock" />
+            <x-ui.stat :label="__('Items sold')" :value="$shop->orderItems()->sum('quantity')" icon="package" />
         </div>
-    </div>
-</x-app-layout>
+    @else
+        <x-ui.alert tone="warning">{{ __('Your shop is waiting for admin approval.') }}</x-ui.alert>
+    @endif
+</x-layouts.vendor>

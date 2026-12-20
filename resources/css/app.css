@@ -1,3 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light mode: design A "Clean Light" */
+:root {
+    --c-canvas: 246 247 249;
+    --c-surface: 255 255 255;
+    --c-surface-2: 241 243 246;
+    --c-line: 228 231 236;
+    --c-ink: 16 24 40;
+    --c-ink-2: 52 64 84;
+    --c-muted: 93 102 118;
+    --c-primary: 79 70 229;
+    --c-primary-strong: 67 56 202;
+    --c-primary-soft: 238 240 255;
+    --c-on-primary: 255 255 255;
+    --c-hot: 194 65 12;
+    --c-hot-soft: 255 241 232;
+    --c-success: 21 128 61;
+    --c-success-soft: 231 245 236;
+    --c-warning: 180 83 9;
+    --c-warning-soft: 254 243 226;
+    --c-danger: 180 35 24;
+    --c-danger-soft: 254 243 242;
+    --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-card: 16px;
+    color-scheme: light;
+}
+
+/* Dark mode: design B "Night Market" */
+.dark {
+    --c-canvas: 13 16 21;
+    --c-surface: 22 26 33;
+    --c-surface-2: 27 32 40;
+    --c-line: 42 48 59;
+    --c-ink: 243 245 248;
+    --c-ink-2: 201 207 218;
+    --c-muted: 163 171 186;
+    --c-primary: 198 244 50;
+    --c-primary-strong: 198 244 50;
+    --c-primary-soft: 31 42 18;
+    --c-on-primary: 13 16 21;
+    --c-hot: 255 122 89;
+    --c-hot-soft: 51 32 26;
+    --c-success: 94 234 212;
+    --c-success-soft: 17 41 39;
+    --c-warning: 251 191 36;
+    --c-warning-soft: 53 42 14;
+    --c-danger: 248 113 113;
+    --c-danger-soft: 58 21 21;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --radius: 6px;
+    --radius-card: 8px;
+    color-scheme: dark;
+}
+
+@layer base {
+    h1, h2, h3, h4 { font-family: var(--font-display); }
+    a { text-decoration: none; }
+}
+
+@layer components {
+    .ui-table th {
+        @apply whitespace-nowrap bg-surface-2 px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide text-muted;
+    }
+    .ui-table td {
+        @apply border-t border-line px-4 py-3.5 align-middle;
+    }
+}
+
+[x-cloak] { display: none !important; }

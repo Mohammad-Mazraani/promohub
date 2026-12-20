@@ -1,29 +1,34 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@php
+    // Open the profile inside the user's own layout (admin/vendor/delivery sidebar, or the storefront for clients)
+    $layout = match (auth()->user()->role?->value) {
+        'admin' => 'layouts.admin',
+        'vendor' => 'layouts.vendor',
+        'delivery' => 'layouts.delivery',
+        default => 'layouts.client',
+    };
+    $isClient = $layout === 'layouts.client';
+@endphp
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
+<x-dynamic-component :component="$layout" :title="__('Profile')">
+    <div @class(['flex flex-col gap-6', 'mx-auto max-w-7xl px-4 py-10 sm:px-8' => $isClient])>
+        <x-ui.page-header :title="__('Profile')" :subtitle="__('Your account details and password.')" />
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
+        <x-ui.card padding="p-4 sm:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.update-profile-information-form')
             </div>
+        </x-ui.card>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
+        <x-ui.card padding="p-4 sm:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.update-password-form')
             </div>
-        </div>
+        </x-ui.card>
+
+        <x-ui.card padding="p-4 sm:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.delete-user-form')
+            </div>
+        </x-ui.card>
     </div>
-</x-app-layout>
+</x-dynamic-component>
