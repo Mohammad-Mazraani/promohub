@@ -36,12 +36,21 @@
                 </div>
 
                 <div class="flex-1 space-y-2">
-                    <x-ui.input
-                        type="file"
-                        name="logo"
-                        :label="__('Store logo')"
-                        accept="image/jpeg,image/png,image/webp"
-                    />
+                   <div class="flex flex-col gap-1.5">
+                     <label for="logo" class="text-[13px] font-semibold text-ink-2">
+                         {{ __('Store logo') }}
+                     </label>
+                     <input
+                     id="logo"
+                     type="file"
+                     name="logo"
+                     accept="image/jpeg,image/png,image/webp"
+                     class="block w-full rounded-ui border border-line bg-surface-2 px-3 py-2 text-sm text-ink file:mr-4 file:rounded-ui file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-on-primary hover:file:opacity-90"
+                    >
+                    @error('logo')
+                    <p class="text-xs font-medium text-danger">{{ $message }}</p>
+                    @enderror
+                </div>
                     <p class="text-xs text-muted">
                         {{ __('JPG, PNG, or WEBP up to 2 MB.') }}
                     </p>
