@@ -9,6 +9,15 @@
             <x-ui.stat :label="__('Live now')" :value="$shop->promotions()->visible()->count()" icon="clock" />
             <x-ui.stat :label="__('Items sold')" :value="$shop->orderItems()->sum('quantity')" icon="package" />
         </div>
+    @elseif ($shop?->status?->value === 'rejected')
+        <x-ui.alert tone="error">
+            {{ __('Your shop was not approved.') }}
+            @if ($shop->rejection_reason)
+                <br>{{ __('Reason') }}: {{ $shop->rejection_reason }}
+            @endif
+        </x-ui.alert>
+    @elseif ($shop?->status?->value === 'suspended')
+        <x-ui.alert tone="warning">{{ __('Your shop is suspended. Your promotions are hidden until an admin reactivates it.') }}</x-ui.alert>
     @else
         <x-ui.alert tone="warning">{{ __('Your shop is waiting for admin approval.') }}</x-ui.alert>
     @endif
