@@ -1,7 +1,19 @@
 <x-layouts.vendor :title="__('Vendor dashboard')">
     @php $shop = auth()->user()->vendor; @endphp
 
-    <x-ui.page-header :title="$shop?->shop_name ?? __('Vendor dashboard')" :subtitle="__('Welcome, :name', ['name' => auth()->user()->name])" />
+    <x-ui.page-header
+    :title="$shop?->shop_name ?? __('Vendor dashboard')"
+    :subtitle="__('Welcome, :name', ['name' => auth()->user()->name])">
+
+    @if ($shop?->isApproved())
+        <x-slot:actions>
+            <x-ui.button :href="route('vendor.promotions.create')">
+                {{ __('Create promotion') }}
+            </x-ui.button>
+        </x-slot:actions>
+    @endif
+
+    </x-ui.page-header>
 
     @if ($shop?->isApproved())
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
