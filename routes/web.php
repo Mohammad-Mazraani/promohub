@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 
 Route::get('/', function () {
@@ -40,8 +41,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
+
+    // US-11: Store profile
     Route::get('/shop', [ShopProfileController::class, 'edit'])->name('shop.edit');
     Route::patch('/shop', [ShopProfileController::class, 'update'])->name('shop.update');
+
+    // US-12: Create promotions
+    Route::get('/promotions/create', [PromotionController::class, 'create'])->name('promotions.create');
+    Route::post('/promotions', [PromotionController::class, 'store'])->name('promotions.store');
 });
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
