@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 
 Route::get('/', function () {
@@ -29,7 +30,13 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::patch('/vendors/{vendor}/approve', [AdminVendorController::class, 'approve'])->name('vendors.approve');
     Route::patch('/vendors/{vendor}/reject', [AdminVendorController::class, 'reject'])->name('vendors.reject');
     Route::patch('/vendors/{vendor}/suspend', [AdminVendorController::class, 'suspend'])->name('vendors.suspend');
-});
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}/suspend', [AdminUserController::class, 'suspend'])->name('users.suspend');
+    Route::patch('/users/{user}/reactivate', [AdminUserController::class, 'reactivate'])->name('users.reactivate');
+        // US-10 Delivery managers
+    Route::get('/users/delivery-managers/create', [AdminUserController::class, 'createDeliveryManager'])->name('users.delivery-managers.create');
+    Route::post('/users/delivery-managers', [AdminUserController::class, 'storeDeliveryManager'])->name('users.delivery-managers.store');
+    });
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
