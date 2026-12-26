@@ -40,5 +40,10 @@ class UpdateCategoryRequest extends FormRequest
                 'slug' => Str::slug($this->input('slug')),
             ]);
         }
+
+        // An empty "Display order" becomes 0 (the column cannot be null)
+        if (! $this->filled('sort_order')) {
+            $this->merge(['sort_order' => 0]);
+        }
     }
 }
