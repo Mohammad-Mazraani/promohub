@@ -1,7 +1,8 @@
 <?php
-
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Vendor\PromotionController;
@@ -13,7 +14,6 @@ Route::get('/', function () {
 
 // Breeze sends everyone to /dashboard after login.
 // This sends each role on to its own dashboard.
-use Illuminate\Http\Request;   // add this at the top, under the other "use" lines
 
 Route::get('/dashboard', function (Request $request) {
     return match ($request->user()->role->value) {
@@ -24,20 +24,24 @@ Route::get('/dashboard', function (Request $request) {
     };
 })->middleware(['auth', 'verified'])->name('dashboard');
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+    // Category management
+    Route::resource('categories', CategoryController::class)->except(['show']);
     // US-07 Vendor approvals
     Route::get('/vendors', [AdminVendorController::class, 'index'])->name('vendors.index');
     Route::patch('/vendors/{vendor}/approve', [AdminVendorController::class, 'approve'])->name('vendors.approve');
     Route::patch('/vendors/{vendor}/reject', [AdminVendorController::class, 'reject'])->name('vendors.reject');
     Route::patch('/vendors/{vendor}/suspend', [AdminVendorController::class, 'suspend'])->name('vendors.suspend');
+    Route::patch('/categories/{category}/toggle', [CategoryController::class, 'toggle'])->name('categories.toggle');
+
+    // US-08 / US-10 Users and delivery managers
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/suspend', [AdminUserController::class, 'suspend'])->name('users.suspend');
     Route::patch('/users/{user}/reactivate', [AdminUserController::class, 'reactivate'])->name('users.reactivate');
-        // US-10 Delivery managers
     Route::get('/users/delivery-managers/create', [AdminUserController::class, 'createDeliveryManager'])->name('users.delivery-managers.create');
     Route::post('/users/delivery-managers', [AdminUserController::class, 'storeDeliveryManager'])->name('users.delivery-managers.store');
-    });
+});
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
