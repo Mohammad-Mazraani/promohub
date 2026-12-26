@@ -2,10 +2,10 @@
 
     <x-ui.page-header :title="__('Create promotion')">
         <x-slot:actions>
-            <x-ui.button variant="secondary" :href="route('vendor.dashboard')">
-                {{ __('Back to dashboard') }}
-            </x-ui.button>
-        </x-slot:actions>
+            <x-ui.button variant="secondary" :href="route('vendor.promotions.index')">
+                {{ __('Back to my promotions') }}
+        </x-ui.button>
+    </x-slot:actions>
     </x-ui.page-header>
 
     <form action="{{ route('vendor.promotions.store') }}"
