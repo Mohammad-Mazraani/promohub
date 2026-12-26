@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Http\Requests\Admin\StoreDeliveryManagerRequest;
 
 // US-08: the admin suspends and reactivates users
 class UserController extends Controller
@@ -44,5 +45,26 @@ class UserController extends Controller
         $user->update(['status' => UserStatus::Active]);
 
         return back()->with('success', __(':name was reactivated.', ['name' => $user->name]));
+    }
+        // US-10: show the form
+    public function createDeliveryManager(): View
+    {
+        return view('admin.users.create-delivery-manager');
+    }
+
+    // US-10: save the new account
+    public function storeDeliveryManager(StoreDeliveryManagerRequest $request): RedirectResponse
+    {
+        $user = User::create([
+            ...$request->validated(),
+            'role' => UserRole::Delivery,   // set here, never taken from the browser
+            'status' => UserStatus::Active,
+        ]);
+
+        // The admin vouches for this email, so the manager can open the dashboard
+        $user->markEmailAsVerified();
+
+        return redirect()->route('admin.users.index')
+            ->with('success', __(':name was added as a delivery manager.', ['name' => $user->name]));
     }
 }

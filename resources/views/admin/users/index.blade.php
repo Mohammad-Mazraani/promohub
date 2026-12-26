@@ -5,6 +5,9 @@
     @endphp
 
     <x-ui.page-header :title="__('Users')" :subtitle="__('Suspend or reactivate accounts.')" />
+        <div>
+        <x-ui.button :href="route('admin.users.delivery-managers.create')">{{ __('Add delivery manager') }}</x-ui.button>
+    </div>
 
     @foreach (['role' => $roles, 'status' => $statuses] as $filter => $options)
         <nav class="flex flex-wrap gap-2">

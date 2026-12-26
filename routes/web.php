@@ -32,6 +32,9 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/suspend', [AdminUserController::class, 'suspend'])->name('users.suspend');
     Route::patch('/users/{user}/reactivate', [AdminUserController::class, 'reactivate'])->name('users.reactivate');
+        // US-10 Delivery managers
+    Route::get('/users/delivery-managers/create', [AdminUserController::class, 'createDeliveryManager'])->name('users.delivery-managers.create');
+    Route::post('/users/delivery-managers', [AdminUserController::class, 'storeDeliveryManager'])->name('users.delivery-managers.store');
     });
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
