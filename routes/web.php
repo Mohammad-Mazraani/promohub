@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Vendor\ShopProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -39,6 +40,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
     Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
+    Route::get('/shop', [ShopProfileController::class, 'edit'])->name('shop.edit');
+    Route::patch('/shop', [ShopProfileController::class, 'update'])->name('shop.update');
 });
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
