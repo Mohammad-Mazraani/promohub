@@ -49,6 +49,19 @@
             <x-input-error :messages="$errors->get('address')" class="mt-2" />
         </div>
 
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <x-input-label for="city" :value="__('City (optional)')" />
+                <x-text-input id="city" class="block mt-1 w-full" type="text" name="city" :value="old('city')" />
+                <x-input-error :messages="$errors->get('city')" class="mt-2" />
+            </div>
+            <div>
+                <x-input-label for="business_email" :value="__('Business email (optional)')" />
+                <x-text-input id="business_email" class="block mt-1 w-full" type="email" name="business_email" :value="old('business_email')" />
+                <x-input-error :messages="$errors->get('business_email')" class="mt-2" />
+            </div>
+        </div>
+
         <div class="mt-4">
             <x-input-label for="description" :value="__('Shop description')" />
             <textarea id="description" name="description" rows="3"

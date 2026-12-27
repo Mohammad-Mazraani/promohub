@@ -24,9 +24,9 @@ class DatabaseSeeder extends Seeder
         $this->user('Delivery Manager', 'delivery@promohub.test', 'delivery');
 
         // ---- Two approved vendors (to test multi-vendor checkout) + one pending ----
-        $vendorA = $this->vendor('Vendor A', 'vendor@promohub.test', 'Beirut Electronics', 'approved', $admin->id);
-        $vendorB = $this->vendor('Vendor B', 'vendor2@promohub.test', 'Cedar Fashion', 'approved', $admin->id);
-        $this->vendor('Pending Vendor', 'pending@promohub.test', 'New Shop', 'pending');
+        $vendorA = $this->vendor('Vendor A', 'vendor@promohub.test', 'Beirut Electronics', 'approved', $admin->id, 'Beirut');
+        $vendorB = $this->vendor('Vendor B', 'vendor2@promohub.test', 'Cedar Fashion', 'approved', $admin->id, 'Jounieh');
+        $this->vendor('Pending Vendor', 'pending@promohub.test', 'New Shop', 'pending', null, 'Tripoli');
 
         // ---- Categories ----
         $categories = [];
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
 
         // ---- Settings ----
         Setting::setValue('site_name', 'PromoHub');
-        Setting::setValue('delivery_fee', '3.00');
+        Setting::setValue('delivery_fee', '5.00');
         Setting::setValue('tax_rate', '0');
         Setting::setValue('cod_enabled', '1');
         Setting::setValue('online_payment_enabled', '0');
@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
         ]);
     }
 
-    private function vendor(string $name, string $email, string $shop, string $status, ?int $approvedBy = null): Vendor
+    private function vendor(string $name, string $email, string $shop, string $status, ?int $approvedBy = null, ?string $city = null): Vendor
     {
         $user = $this->user($name, $email, 'vendor');
 
@@ -81,6 +81,7 @@ class DatabaseSeeder extends Seeder
             'shop_name' => $shop,
             'slug' => Str::slug($shop),
             'description' => "Demo shop: $shop",
+            'city' => $city,
             'status' => $status,
             'approved_at' => $status === 'approved' ? now() : null,
             'approved_by' => $status === 'approved' ? $approvedBy : null,
