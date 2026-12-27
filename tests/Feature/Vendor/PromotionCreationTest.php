@@ -71,7 +71,7 @@ class PromotionCreationTest extends TestCase
 
         $this->actingAs($vendor->user)
             ->post(route('vendor.promotions.store'), $data)
-            ->assertRedirect(route('vendor.promotions.create'))
+            ->assertRedirect(route('vendor.promotions.index'))
             ->assertSessionHas('success');
 
         $promotion = Promotion::firstOrFail();
