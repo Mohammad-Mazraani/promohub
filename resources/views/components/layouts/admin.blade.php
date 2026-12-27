@@ -8,7 +8,6 @@
         ['label' => __('Categories'), 'icon' => 'layers', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*'],
         ['label' => __('Promotions'), 'icon' => 'tag', 'route' => 'admin.promotions.index', 'active' => 'admin.promotions.*'],
         ['label' => __('Orders & invoices'), 'icon' => 'file', 'route' => 'admin.orders.index', 'active' => 'admin.orders.*'],
-        ['label' => __('Deliveries'), 'icon' => 'truck', 'route' => 'admin.deliveries.index', 'active' => 'admin.deliveries.*'],
     ];
 @endphp
 
