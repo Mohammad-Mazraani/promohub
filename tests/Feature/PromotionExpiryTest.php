@@ -49,6 +49,7 @@ class PromotionExpiryTest extends TestCase
             'vendor_id' => $this->vendor->id,
             'category_id' => $this->category->id,
             'title' => 'Promo',
+            'description' => 'Test promotion.',
             'slug' => 'promo-'.Str::lower(Str::random(6)),
             'original_price' => 100,
             'discount_percent' => 10,
