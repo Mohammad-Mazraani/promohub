@@ -40,6 +40,8 @@ class ShopProfileController extends Controller
             'shop_name'   => $validated['shop_name'],
             'phone'       => $validated['phone'] ?? null,
             'address'     => $validated['address'] ?? null,
+            'city'        => $validated['city'] ?? null,
+            'business_email' => $validated['business_email'] ?? null,
             'description' => $validated['description'] ?? null,
             'logo_path'   => $logoPath,
         ]);

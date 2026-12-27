@@ -19,6 +19,8 @@ class Vendor extends Model
         'logo_path',
         'phone',
         'address',
+        'city',
+        'business_email',
         'status',
         'rejection_reason',
         'approved_at',

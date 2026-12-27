@@ -91,6 +91,20 @@
                     :label="__('Address')"
                     :value="old('address', $vendor->address)"
                 />
+
+                <x-ui.input
+                    type="text"
+                    name="city"
+                    :label="__('City')"
+                    :value="old('city', $vendor->city)"
+                />
+
+                <x-ui.input
+                    type="email"
+                    name="business_email"
+                    :label="__('Business email')"
+                    :value="old('business_email', $vendor->business_email)"
+                />
             </div>
 
             <x-ui.textarea

@@ -41,6 +41,8 @@ class VendorRegistrationController extends Controller
                 'slug' => $slug,
                 'phone' => $request->phone,
                 'address' => $request->address,
+                'city' => $request->city,
+                'business_email' => $request->business_email,
                 'description' => $request->description,
                 'status' => 'pending',
             ]);
