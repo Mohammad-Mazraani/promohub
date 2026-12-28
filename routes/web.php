@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
+use App\Http\Controllers\Client\CartController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -63,6 +64,14 @@ Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
     Route::view('/dashboard', 'client.dashboard')->name('dashboard');
+});
+
+// US-20: Multi-vendor shopping cart
+Route::middleware(['auth', 'verified', 'role:client'])->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
 Route::middleware(['auth', 'verified', 'role:delivery'])->prefix('delivery')->name('delivery.')->group(function () {
