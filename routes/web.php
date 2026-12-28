@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
+use App\Http\Controllers\Admin\PromotionController as AdminPromotionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::patch('/users/{user}/reactivate', [AdminUserController::class, 'reactivate'])->name('users.reactivate');
     Route::get('/users/delivery-managers/create', [AdminUserController::class, 'createDeliveryManager'])->name('users.delivery-managers.create');
     Route::post('/users/delivery-managers', [AdminUserController::class, 'storeDeliveryManager'])->name('users.delivery-managers.store');
+
+    // US-19 Block or feature any promotion
+    Route::get('/promotions', [AdminPromotionController::class, 'index'])->name('promotions.index');
+    Route::patch('/promotions/{promotion}/block', [AdminPromotionController::class, 'block'])->name('promotions.block');
+    Route::patch('/promotions/{promotion}/unblock', [AdminPromotionController::class, 'unblock'])->name('promotions.unblock');
+    Route::patch('/promotions/{promotion}/feature', [AdminPromotionController::class, 'feature'])->name('promotions.feature');
+    Route::patch('/promotions/{promotion}/unfeature', [AdminPromotionController::class, 'unfeature'])->name('promotions.unfeature');
+    Route::patch('/promotions/{promotion}/order', [AdminPromotionController::class, 'order'])->name('promotions.order');
 });
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
