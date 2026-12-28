@@ -9,10 +9,14 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
+use App\Http\Controllers\StoreController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// US-18: vendor public store page (approved shops only)
+Route::get('/stores/{vendor:slug}', [StoreController::class, 'show'])->name('stores.show');
 
 // Breeze sends everyone to /dashboard after login.
 // This sends each role on to its own dashboard.

@@ -19,7 +19,9 @@
 
     <div class="flex flex-col gap-2.5 p-4">
         <div class="flex justify-between gap-2 text-xs text-muted">
-            <span>{{ $promotion->vendor?->shop_name }}</span>
+            @if ($promotion->vendor)
+                <a href="{{ route('stores.show', $promotion->vendor) }}" class="hover:text-primary-strong">{{ $promotion->vendor->shop_name }}</a>
+            @endif
             <span>{{ $promotion->category?->name }}</span>
         </div>
         <a href="#" class="min-h-[40px] text-[15px] font-semibold leading-snug text-ink hover:text-primary-strong">{{ $promotion->title }}</a>
