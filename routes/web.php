@@ -10,6 +10,7 @@ use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\PromotionDetailsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,6 +18,7 @@ Route::get('/', function () {
 
 // US-18: vendor public store page (approved shops only)
 Route::get('/stores/{vendor:slug}', [StoreController::class, 'show'])->name('stores.show');
+Route::get('/promotions/{promotion:slug}', [PromotionDetailsController::class, 'show'])->name('promotions.show');
 
 // Breeze sends everyone to /dashboard after login.
 // This sends each role on to its own dashboard.
