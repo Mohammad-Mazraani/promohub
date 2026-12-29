@@ -10,10 +10,12 @@ use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CatalogueController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/deals', [CatalogueController::class, 'index'])->name('catalogue.index');
 
 // US-18: vendor public store page (approved shops only)
 Route::get('/stores/{vendor:slug}', [StoreController::class, 'show'])->name('stores.show');
