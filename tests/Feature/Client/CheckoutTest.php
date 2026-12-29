@@ -119,4 +119,103 @@ class CheckoutTest extends TestCase
         $this->assertDatabaseCount('cart_items', 2);
         $this->assertSame(5, $good->refresh()->stock_quantity);
     }
+
+    public function test_checkout_page_shows_the_order_summary(): void
+    {
+        $this->withoutVite();
+        Setting::setValue('delivery_fee', '5.00');
+        $client = $this->client();
+        $promotion = $this->promotion(['title' => 'Summer Shoes']);
+        $client->cartItems()->create(['promotion_id' => $promotion->id, 'quantity' => 2]);
+
+        $this->actingAs($client)
+            ->get(route('checkout.create'))
+            ->assertOk()
+            ->assertSee('Summer Shoes')
+            ->assertSee('$160.00')
+            ->assertSee('$165.00');
+    }
+
+    public function test_empty_cart_cannot_check_out(): void
+    {
+        $client = $this->client();
+
+        $this->actingAs($client)
+            ->get(route('checkout.create'))
+            ->assertRedirect(route('cart.index'));
+
+        $this->actingAs($client)
+            ->post(route('checkout.store'), $this->form)
+            ->assertSessionHasErrors('cart');
+
+        $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_a_second_submit_does_not_create_a_second_order(): void
+    {
+        $client = $this->client();
+        $promotion = $this->promotion();
+        $client->cartItems()->create(['promotion_id' => $promotion->id, 'quantity' => 1]);
+
+        $this->actingAs($client)->post(route('checkout.store'), $this->form);
+        $this->actingAs($client)->post(route('checkout.store'), $this->form);
+
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertSame(4, $promotion->refresh()->stock_quantity);
+    }
+
+    public function test_order_items_keep_each_vendor_and_the_price_at_purchase(): void
+    {
+        $client = $this->client();
+        $first = $this->promotion(['title' => 'Phone Case']);
+        $second = $this->promotion(['title' => 'Scarf', 'original_price' => 50, 'discount_percent' => 10]);
+        $client->cartItems()->create(['promotion_id' => $first->id, 'quantity' => 1]);
+        $client->cartItems()->create(['promotion_id' => $second->id, 'quantity' => 2]);
+
+        $this->actingAs($client)->post(route('checkout.store'), $this->form);
+
+        $this->assertDatabaseHas('order_items', [
+            'promotion_id' => $first->id, 'vendor_id' => $first->vendor_id,
+            'title' => 'Phone Case', 'unit_price' => 80, 'quantity' => 1, 'line_total' => 80,
+        ]);
+        $this->assertDatabaseHas('order_items', [
+            'promotion_id' => $second->id, 'vendor_id' => $second->vendor_id,
+            'title' => 'Scarf', 'unit_price' => 45, 'quantity' => 2, 'line_total' => 90,
+        ]);
+        $this->assertNotSame($first->vendor_id, $second->vendor_id);
+
+        // A later price change must not change the order
+        $first->update(['discount_percent' => 50]);
+        $this->assertDatabaseHas('order_items', ['promotion_id' => $first->id, 'unit_price' => 80]);
+    }
+
+    public function test_each_order_gets_a_unique_invoice_number(): void
+    {
+        foreach (range(1, 2) as $i) {
+            $client = $this->client();
+            $promotion = $this->promotion();
+            $client->cartItems()->create(['promotion_id' => $promotion->id, 'quantity' => 1]);
+            $this->actingAs($client)->post(route('checkout.store'), $this->form);
+        }
+
+        $numbers = \App\Models\Invoice::pluck('invoice_number');
+
+        $this->assertCount(2, $numbers);
+        $this->assertCount(2, $numbers->unique());
+    }
+
+    public function test_guests_and_other_roles_cannot_check_out(): void
+    {
+        $this->get(route('checkout.create'))->assertRedirect(route('login'));
+        $this->post(route('checkout.store'), $this->form)->assertRedirect(route('login'));
+
+        foreach (['vendor', 'admin', 'delivery'] as $role) {
+            $user = User::factory()->create(['role' => $role]);
+
+            $this->actingAs($user)->get(route('checkout.create'))->assertForbidden();
+            $this->actingAs($user)->post(route('checkout.store'), $this->form)->assertForbidden();
+        }
+
+        $this->assertDatabaseCount('orders', 0);
+    }
 }

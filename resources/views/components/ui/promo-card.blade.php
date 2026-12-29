@@ -2,7 +2,7 @@
 
 {{-- One promotion in a grid (home, catalogue, shop page). Expects ->vendor and ->category loaded. --}}
 <article {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-sm']) }}>
-    <div class="relative">
+    <a href="{{ route('promotions.show', $promotion) }}" class="relative block" tabindex="-1" aria-hidden="true">
         @if ($promotion->image_path)
             <img src="{{ asset('storage/'.$promotion->image_path) }}" alt="" class="h-[180px] w-full object-cover">
         @else
@@ -15,7 +15,7 @@
             <x-ui.icon name="clock" class="h-3 w-3" />
             {{ __('Ends :when', ['when' => $promotion->end_date->diffForHumans()]) }}
         </span>
-    </div>
+    </a>
 
     <div class="flex flex-col gap-2.5 p-4">
         <div class="flex justify-between gap-2 text-xs text-muted">
@@ -24,15 +24,24 @@
             @endif
             <span>{{ $promotion->category?->name }}</span>
         </div>
-        <a href="#" class="min-h-[40px] text-[15px] font-semibold leading-snug text-ink hover:text-primary-strong">{{ $promotion->title }}</a>
+        <a href="{{ route('promotions.show', $promotion) }}" class="min-h-[40px] text-[15px] font-semibold leading-snug text-ink hover:text-primary-strong">{{ $promotion->title }}</a>
         <div class="flex items-center justify-between gap-2">
             <div class="flex items-baseline gap-2">
                 <span class="font-display text-[22px] font-bold text-ink dark:text-primary">${{ number_format($promotion->sale_price, 2) }}</span>
                 <span class="text-[13px] text-muted line-through">${{ number_format($promotion->original_price, 2) }}</span>
             </div>
-            <x-ui.button variant="secondary" size="sm" disabled title="{{ __('Cart comes in Sprint 3') }}">
-                <x-ui.icon name="plus" class="h-4 w-4" />{{ __('Add') }}
-            </x-ui.button>
+            @if (auth()->user()?->isClient())
+                <form method="POST" action="{{ route('cart.store') }}">
+                    @csrf
+                    <input type="hidden" name="promotion_id" value="{{ $promotion->id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <x-ui.button type="submit" variant="secondary" size="sm" :title="__('Add one to your cart')">
+                        <x-ui.icon name="plus" class="h-4 w-4" />{{ __('Add') }}
+                    </x-ui.button>
+                </form>
+            @else
+                <x-ui.button variant="secondary" size="sm" :href="route('promotions.show', $promotion)">{{ __('View') }}</x-ui.button>
+            @endif
         </div>
     </div>
 </article>
