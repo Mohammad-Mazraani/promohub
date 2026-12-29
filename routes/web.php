@@ -10,6 +10,7 @@ use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\Client\CheckoutController;
 use App\Http\Controllers\PromotionDetailsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogueController;
@@ -91,6 +92,10 @@ Route::middleware(['auth', 'verified', 'role:client'])->group(function () {
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
     Route::patch('/cart/{cartItem}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    // US-21: Checkout
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 });
 
 Route::middleware(['auth', 'verified', 'role:delivery'])->prefix('delivery')->name('delivery.')->group(function () {
