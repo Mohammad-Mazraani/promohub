@@ -14,10 +14,10 @@
             <x-ui.logo />
 
             <nav aria-label="{{ __('Main') }}" class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                <a href="#" class="text-ink-2 hover:text-ink">{{ __('Deals') }}</a>
-                <a href="#" class="text-ink-2 hover:text-ink">{{ __('Categories') }}</a>
-                <a href="#" class="text-ink-2 hover:text-ink">{{ __('Vendors') }}</a>
-                <a href="#" class="text-ink-2 hover:text-ink">{{ __('Ending soon') }}</a>
+                <a href="{{ route('catalogue.index') }}" class="text-ink-2 hover:text-ink">{{ __('Deals') }}</a>
+                <a href="{{ route('home') }}#categories" class="text-ink-2 hover:text-ink">{{ __('Categories') }}</a>
+                <a href="{{ route('catalogue.index') }}#vendor" class="text-ink-2 hover:text-ink">{{ __('Vendors') }}</a>
+                <a href="{{ route('catalogue.index', ['sort' => 'ending']) }}" class="text-ink-2 hover:text-ink">{{ __('Ending soon') }}</a>
             </nav>
 
             <form role="search" action="#" class="relative min-w-0 flex-[1_1_280px]">
@@ -31,7 +31,7 @@
                 <x-ui.theme-toggle />
                 @auth
                     @if (auth()->user()->isClient())
-                        <a href="#" aria-label="{{ __('Cart') }}" class="flex h-11 w-11 items-center justify-center rounded-ui border border-line bg-surface text-ink hover:bg-surface-2">
+                        <a href="{{ route('cart.index') }}" aria-label="{{ __('Cart') }}" class="flex h-11 w-11 items-center justify-center rounded-ui border border-line bg-surface text-ink hover:bg-surface-2">
                             <x-ui.icon name="cart" class="h-[19px] w-[19px]" />
                         </a>
                     @endif
@@ -60,11 +60,11 @@
             <div class="grid flex-[3_1_520px] grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-6">
                 <div class="flex flex-col gap-2.5">
                     <div class="text-[13px] font-bold">{{ __('Shop') }}</div>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('All deals') }}</a>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('Categories') }}</a>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('Vendors') }}</a>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('Ending soon') }}</a>
-                </div>
+                        <a href="{{ route('catalogue.index') }}" class="text-muted hover:text-ink">{{ __('All deals') }}</a>
+                        <a href="{{ route('home') }}#categories" class="text-muted hover:text-ink">{{ __('Categories') }}</a>
+                        <a href="{{ route('catalogue.index') }}#vendor" class="text-muted hover:text-ink">{{ __('Vendors') }}</a>
+                        <a href="{{ route('catalogue.index', ['sort' => 'ending']) }}" class="text-muted hover:text-ink">{{ __('Ending soon') }}</a>
+                    </div>
                 <div class="flex flex-col gap-2.5">
                     <div class="text-[13px] font-bold">{{ __('Account') }}</div>
                     <a href="#" class="text-muted hover:text-ink">{{ __('My orders') }}</a>
