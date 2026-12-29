@@ -11,6 +11,7 @@ use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\Client\CheckoutController;
+use App\Http\Controllers\Client\InvoiceController;
 use App\Http\Controllers\PromotionDetailsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogueController;
@@ -84,6 +85,8 @@ Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
     Route::view('/dashboard', 'client.dashboard')->name('dashboard');
+    // US-23: View and print invoice
+    Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
 });
 
 // US-20: Multi-vendor shopping cart
