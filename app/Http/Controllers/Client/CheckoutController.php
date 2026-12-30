@@ -124,7 +124,7 @@ class CheckoutController extends Controller
             return $order;
         });
 
-        return redirect()->route('cart.index')
+        return redirect()->route('client.orders.index', ['order' => $order->id])
             ->with('success', __('Order :number was placed. Pay cash on delivery.', ['number' => $order->order_number]));
     }
 }
