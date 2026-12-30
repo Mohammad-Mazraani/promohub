@@ -3,6 +3,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PromotionController as AdminPromotionController;
+use App\Http\Controllers\Delivery\DeliveryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -116,7 +117,10 @@ Route::middleware(['auth', 'verified', 'role:client'])->group(function () {
 });
 
 Route::middleware(['auth', 'verified', 'role:delivery'])->prefix('delivery')->name('delivery.')->group(function () {
-    Route::view('/dashboard', 'delivery.dashboard')->name('dashboard');
+    // US-27: my deliveries, Pending → Shipped → Delivered
+    Route::get('/dashboard', [DeliveryController::class, 'index'])->name('dashboard');
+    Route::patch('/deliveries/{delivery}/ship', [DeliveryController::class, 'ship'])->name('deliveries.ship');
+    Route::patch('/deliveries/{delivery}/deliver', [DeliveryController::class, 'deliver'])->name('deliveries.deliver');
 });
 
 Route::middleware('auth')->group(function () {
