@@ -170,9 +170,20 @@
 
                         </div>
 
-                        <span class="font-display text-2xl font-bold text-ink">
-                            {{ $money($selectedOrder->total) }}
-                        </span>
+                        <div class="flex flex-wrap items-center gap-4">
+
+                            <span class="font-display text-2xl font-bold text-ink">
+                                {{ $money($selectedOrder->total) }}
+                            </span>
+
+                            {{-- US-23: the invoice page --}}
+                            @if ($selectedOrder->invoice && \Illuminate\Support\Facades\Route::has('client.invoices.show'))
+                                <x-ui.button variant="secondary" size="sm" :href="route('client.invoices.show', $selectedOrder->invoice)">
+                                    <x-ui.icon name="file" class="h-4 w-4" />{{ __('View invoice') }}
+                                </x-ui.button>
+                            @endif
+
+                        </div>
 
                     </div>
 
