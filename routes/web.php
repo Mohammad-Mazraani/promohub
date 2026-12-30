@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PromotionController as AdminPromotionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
@@ -62,6 +63,10 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::patch('/promotions/{promotion}/feature', [AdminPromotionController::class, 'feature'])->name('promotions.feature');
     Route::patch('/promotions/{promotion}/unfeature', [AdminPromotionController::class, 'unfeature'])->name('promotions.unfeature');
     Route::patch('/promotions/{promotion}/order', [AdminPromotionController::class, 'order'])->name('promotions.order');
+
+    // US-26 All orders and delivery assignment
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::patch('/orders/{order}/assign', [AdminOrderController::class, 'assign'])->name('orders.assign');
 });
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
