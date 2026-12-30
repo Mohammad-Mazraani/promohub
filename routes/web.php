@@ -11,6 +11,7 @@ use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\Client\CheckoutController;
+use App\Http\Controllers\Client\InvoiceController;
 use App\Http\Controllers\PromotionDetailsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogueController;
@@ -90,6 +91,11 @@ Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('
     Route::get('/orders/{order?}', [OrderController::class, 'index'])
         ->whereNumber('order')
         ->name('orders.index');
+});
+
+// US-23: View and print invoice (the order's customer, or any admin)
+Route::middleware(['auth', 'verified', 'role:client,admin'])->group(function () {
+    Route::get('/client/invoices/{invoice}', [InvoiceController::class, 'show'])->name('client.invoices.show');
 });
 
 // US-20: Multi-vendor shopping cart
