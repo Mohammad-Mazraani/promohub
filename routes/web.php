@@ -15,6 +15,7 @@ use App\Http\Controllers\Client\InvoiceController;
 use App\Http\Controllers\PromotionDetailsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogueController;
+use App\Http\Controllers\Client\OrderController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -85,8 +86,16 @@ Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
     Route::view('/dashboard', 'client.dashboard')->name('dashboard');
-    // US-23: View and print invoice
-    Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+
+    // US-22: Order history and tracking
+    Route::get('/orders/{order?}', [OrderController::class, 'index'])
+        ->whereNumber('order')
+        ->name('orders.index');
+});
+
+// US-23: View and print invoice (the order's customer, or any admin)
+Route::middleware(['auth', 'verified', 'role:client,admin'])->group(function () {
+    Route::get('/client/invoices/{invoice}', [InvoiceController::class, 'show'])->name('client.invoices.show');
 });
 
 // US-20: Multi-vendor shopping cart

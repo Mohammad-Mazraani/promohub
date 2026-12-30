@@ -15,7 +15,8 @@ class InvoiceController extends Controller
         $invoice->load('order');
 
         abort_unless(
-            $invoice->order->client_id === $request->user()->id,
+            $request->user()->isAdmin()
+                || $invoice->order->client_id === $request->user()->id,
             403
         );
 

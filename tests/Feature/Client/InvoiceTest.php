@@ -150,7 +150,7 @@ class InvoiceTest extends TestCase
         $client = $this->client();
         $invoice = $this->createInvoice($client);
 
-        foreach (['vendor', 'admin', 'delivery'] as $role) {
+        foreach (['vendor', 'delivery'] as $role) {
             /** @var User $user */
             $user = User::factory()->create(['role' => $role]);
 
@@ -158,6 +158,34 @@ class InvoiceTest extends TestCase
                 ->get(route('client.invoices.show', $invoice))
                 ->assertForbidden();
         }
+    }
+
+    public function test_admin_can_view_any_invoice(): void
+    {
+        $this->withoutVite();
+
+        $invoice = $this->createInvoice($this->client());
+
+        /** @var User $admin */
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('client.invoices.show', $invoice))
+            ->assertOk()
+            ->assertSee($invoice->invoice_number);
+    }
+
+    public function test_order_page_links_to_the_invoice(): void
+    {
+        $this->withoutVite();
+
+        $client = $this->client();
+        $invoice = $this->createInvoice($client);
+
+        $this->actingAs($client)
+            ->get(route('client.orders.index', ['order' => $invoice->order_id]))
+            ->assertOk()
+            ->assertSee(route('client.invoices.show', $invoice), false);
     }
 
     public function test_nonexistent_invoice_returns_not_found(): void
