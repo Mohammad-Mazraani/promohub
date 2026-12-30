@@ -67,7 +67,9 @@
                     </div>
                 <div class="flex flex-col gap-2.5">
                     <div class="text-[13px] font-bold">{{ __('Account') }}</div>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('My orders') }}</a>
+                    @if (! auth()->check() || auth()->user()->isClient())
+                        <a href="{{ route('client.orders.index') }}" class="text-muted hover:text-ink">{{ __('My orders') }}</a>
+                    @endif
                     <a href="#" class="text-muted hover:text-ink">{{ __('Invoices') }}</a>
                     <a href="#" class="text-muted hover:text-ink">{{ __('Track delivery') }}</a>
                     <a href="{{ route('profile.edit') }}" class="text-muted hover:text-ink">{{ __('Profile') }}</a>
