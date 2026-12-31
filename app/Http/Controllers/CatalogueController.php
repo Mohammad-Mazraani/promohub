@@ -17,6 +17,16 @@ class CatalogueController extends Controller
         $query = Promotion::visible()
             ->with(['vendor', 'category']);
 
+        // Header search: promotion title or shop name.
+        if ($request->filled('q')) {
+            $query->where(function ($search) use ($filters) {
+                $search->where('title', 'like', '%'.$filters['q'].'%')
+                    ->orWhereHas('vendor', function ($vendor) use ($filters) {
+                        $vendor->where('shop_name', 'like', '%'.$filters['q'].'%');
+                    });
+            });
+        }
+
         // Filter by category slug.
         if ($request->filled('category')) {
             $query->whereHas('category', function ($category) use ($filters) {

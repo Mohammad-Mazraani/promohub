@@ -80,12 +80,6 @@
     {{-- Content --}}
     <div class="flex min-w-0 flex-1 flex-col">
         <div class="hidden items-center gap-4 border-b border-line bg-surface px-8 py-4 lg:flex">
-            <form role="search" action="#" class="relative min-w-0 max-w-xl flex-1">
-                <label for="dash-search" class="sr-only">{{ __('Search') }}</label>
-                <x-ui.icon name="search" class="pointer-events-none absolute start-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
-                <input id="dash-search" type="search" name="q" placeholder="{{ __('Search…') }}"
-                       class="h-11 w-full rounded-ui border border-line bg-surface-2 pe-3.5 ps-11 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40">
-            </form>
             <div class="ms-auto flex items-center gap-2.5">
                 <x-ui.theme-toggle />
             </div>

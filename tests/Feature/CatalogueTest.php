@@ -382,6 +382,31 @@ class CatalogueTest extends TestCase
             });
     }
 
+    public function test_header_search_finds_promotions_by_title_or_shop(): void
+    {
+        $fashion = $this->vendor('Cedar Fashion');
+        $phone = $this->promotion('Phone Case');
+        $scarf = $this->promotion('Winter Scarf', ['vendor_id' => $fashion->id]);
+        $this->promotion('Phone Charger', ['status' => 'draft']);
+
+        foreach (['phone' => $phone, 'cedar' => $scarf] as $search => $expected) {
+            $this->get(route('catalogue.index', ['q' => $search]))
+                ->assertOk()
+                ->assertViewHas('promotions', fn ($promotions) => $promotions->pluck('id')->all() === [$expected->id]);
+        }
+    }
+
+    public function test_search_works_together_with_filters_and_stays_in_the_form(): void
+    {
+        $this->promotion('Phone Case', ['discount_percent' => 10]);
+        $best = $this->promotion('Phone Stand', ['discount_percent' => 50]);
+
+        $this->get(route('catalogue.index', ['q' => 'Phone', 'min_discount' => 40]))
+            ->assertOk()
+            ->assertSee('<input type="hidden" name="q" value="Phone">', false)
+            ->assertViewHas('promotions', fn ($promotions) => $promotions->pluck('id')->all() === [$best->id]);
+    }
+
     public function test_empty_results_are_handled(): void
     {
         $this->promotion('Electronics Deal');

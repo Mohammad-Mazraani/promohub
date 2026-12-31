@@ -18,6 +18,11 @@
                   action="{{ route('catalogue.index') }}"
                   class="flex flex-col gap-5">
 
+                {{-- Keep the header search when filters are applied --}}
+                @if (! empty($filters['q']))
+                    <input type="hidden" name="q" value="{{ $filters['q'] }}">
+                @endif
+
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
                     {{-- Category --}}
@@ -129,6 +134,9 @@
         {{-- Results count --}}
         <p class="font-semibold text-ink-2">
             {{ __(':count promotions found', ['count' => $promotions->total()]) }}
+            @if (! empty($filters['q']))
+                {{ __('for ":search"', ['search' => $filters['q']]) }}
+            @endif
         </p>
 
         {{-- Promotion results --}}
