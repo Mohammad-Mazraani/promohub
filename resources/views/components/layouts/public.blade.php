@@ -83,14 +83,13 @@
                 </div>
                 <div class="flex flex-col gap-2.5">
                     <div class="text-[13px] font-bold">{{ __('Help') }}</div>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('Delivery & COD') }}</a>
-                    <a href="#" class="text-muted hover:text-ink">{{ __('Contact us') }}</a>
+                    <a href="{{ route('help') }}#delivery" class="text-muted hover:text-ink">{{ __('Delivery & COD') }}</a>
+                    <a href="{{ route('help') }}#contact" class="text-muted hover:text-ink">{{ __('Contact us') }}</a>
                 </div>
             </div>
         </div>
         <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 border-t border-line px-4 pb-6 pt-4 text-[13px] text-muted sm:px-8">
             <span>© {{ date('Y') }} PromoHub</span>
-            <span>English · العربية · Français</span>
         </div>
     </footer>
 </div>

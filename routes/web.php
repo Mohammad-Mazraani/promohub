@@ -25,6 +25,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/deals', [CatalogueController::class, 'index'])->name('catalogue.index');
 
+// Delivery, cash on delivery and contact information
+Route::view('/help', 'help')->name('help');
+
 // US-18: vendor public store page (approved shops only)
 Route::get('/stores/{vendor:slug}', [StoreController::class, 'show'])->name('stores.show');
 
