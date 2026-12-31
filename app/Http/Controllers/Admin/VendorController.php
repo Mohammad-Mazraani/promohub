@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Notifications\VendorStatusChanged;
 
 use App\Enums\VendorStatus;
 use App\Http\Controllers\Controller;
@@ -48,6 +49,7 @@ class VendorController extends Controller
             'approved_by' => $request->user()->id,
             'rejection_reason' => null,
         ]);
+        $vendor->user->notify((new VendorStatusChanged($vendor))->locale($vendor->user->locale));
 
         return back()->with('success', __(':shop was approved and can now sell.', ['shop' => $vendor->shop_name]));
     }
@@ -65,6 +67,7 @@ class VendorController extends Controller
             'approved_by' => $request->user()->id, // the admin who decided
             'rejection_reason' => $request->validated('rejection_reason'),
         ]);
+        $vendor->user->notify((new VendorStatusChanged($vendor))->locale($vendor->user->locale));
 
         return back()->with('success', __(':shop was rejected.', ['shop' => $vendor->shop_name]));
     }

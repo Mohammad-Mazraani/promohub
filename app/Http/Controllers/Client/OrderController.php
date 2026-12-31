@@ -12,6 +12,7 @@ use App\Enums\PromotionStatus;
 use App\Models\Promotion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use App\Notifications\OrderStatusChanged;
 
 class OrderController extends Controller
 {
@@ -129,6 +130,7 @@ class OrderController extends Controller
                 ->route('client.orders.index', ['order' => $order->id])
                 ->with('error', $error);
         }
+        $order->client->notify((new OrderStatusChanged($order, DeliveryStatus::Cancelled))->locale($order->client->locale));
 
         return redirect()
             ->route('client.orders.index', ['order' => $order->id])

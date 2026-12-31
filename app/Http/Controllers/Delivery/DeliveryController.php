@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use App\Notifications\OrderStatusChanged;
 
 // US-27: the delivery manager sees their deliveries and updates their status
 // Allowed moves: Pending → Shipped → Delivered
@@ -66,6 +67,10 @@ class DeliveryController extends Controller
                 'shipped_at' => now(),
             ]);
         });
+        if ($moved) {
+            $client = $delivery->order->client;
+            $client->notify((new OrderStatusChanged($delivery->order, DeliveryStatus::Shipped))->locale($client->locale));
+        }
 
         return $moved
             ? back()->with('success', __('Order :number is on its way.', ['number' => $delivery->order->order_number]))
