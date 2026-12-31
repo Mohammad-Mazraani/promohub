@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\DeliveryStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class OrderItem extends Model
@@ -27,6 +29,15 @@ class OrderItem extends Model
             'discount_percent' => 'integer',
             'quantity' => 'integer',
         ];
+    }
+
+    // Items that count as revenue this month: delivered orders only, by delivery date.
+    // Revenue = OrderItem::deliveredThisMonth()->sum('line_total'), so it never includes the delivery fee.
+    public function scopeDeliveredThisMonth(Builder $query): void
+    {
+        $query->whereHas('order.delivery', fn (Builder $delivery) => $delivery
+            ->where('status', DeliveryStatus::Delivered)
+            ->whereBetween('delivered_at', [now()->startOfMonth(), now()->endOfMonth()]));
     }
 
     public function order()

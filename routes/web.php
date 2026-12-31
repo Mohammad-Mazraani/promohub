@@ -89,7 +89,8 @@ Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('
     Route::get('/promotions/{promotion}/edit', [PromotionController::class, 'edit'])->name('promotions.edit');
     Route::patch('/promotions/{promotion}', [PromotionController::class, 'update'])->name('promotions.update');
     Route::delete('/promotions/{promotion}', [PromotionController::class, 'destroy'])->name('promotions.destroy');
-        // US-25: my order items
+
+    // US-25: my order items
     Route::get('/orders', [VendorOrderController::class, 'index'])->name('orders.index');
 });
 
