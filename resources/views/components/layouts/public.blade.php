@@ -27,7 +27,8 @@
                        class="h-11 w-full rounded-ui border border-line bg-surface-2 pe-3.5 ps-11 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40">
             </form>
 
-            <div class="flex items-center gap-2.5">
+            {{-- ms-auto: when the header wraps, the buttons stay on the right so the account menu opens inside the screen --}}
+            <div class="ms-auto flex items-center gap-2.5">
                 <x-ui.theme-toggle />
                 @auth
                     @if (auth()->user()->isClient())
