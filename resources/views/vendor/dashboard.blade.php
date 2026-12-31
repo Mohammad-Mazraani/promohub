@@ -19,7 +19,7 @@
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <x-ui.stat :label="__('My promotions')" :value="$shop->promotions()->count()" icon="tag" />
             <x-ui.stat :label="__('Live now')" :value="$shop->promotions()->visible()->count()" icon="clock" />
-            <x-ui.stat :label="__('Items sold')" :value="$shop->orderItems()->sum('quantity')" icon="package" />
+            <x-ui.stat :label="__('Items sold')" :value="$shop->orderItems()->whereHas('order', fn ($order) => $order->where('status', '!=', \App\Enums\OrderStatus::Cancelled))->sum('quantity')" icon="package" />
         </div>
     @elseif ($shop?->status?->value === 'rejected')
         <x-ui.alert tone="error">

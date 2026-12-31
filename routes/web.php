@@ -18,6 +18,7 @@ use App\Http\Controllers\PromotionDetailsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\Client\OrderController;
+use App\Http\Controllers\Vendor\OrderController as VendorOrderController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -88,6 +89,9 @@ Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('
     Route::get('/promotions/{promotion}/edit', [PromotionController::class, 'edit'])->name('promotions.edit');
     Route::patch('/promotions/{promotion}', [PromotionController::class, 'update'])->name('promotions.update');
     Route::delete('/promotions/{promotion}', [PromotionController::class, 'destroy'])->name('promotions.destroy');
+
+    // US-25: my order items
+    Route::get('/orders', [VendorOrderController::class, 'index'])->name('orders.index');
 });
 
 Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('client.')->group(function () {
