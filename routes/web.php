@@ -97,6 +97,11 @@ Route::middleware(['auth', 'verified', 'role:client'])->prefix('client')->name('
     Route::get('/orders/{order?}', [OrderController::class, 'index'])
         ->whereNumber('order')
         ->name('orders.index');
+
+    // US-24: Cancel pending order
+    Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])
+        ->whereNumber('order')
+        ->name('orders.cancel');
 });
 
 // US-23: View and print invoice (the order's customer, or any admin)

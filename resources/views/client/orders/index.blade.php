@@ -183,6 +183,29 @@
                                 </x-ui.button>
                             @endif
 
+                            {{-- US-24: Cancel pending order --}}
+                            @if ($selectedOrder->status === \App\Enums\OrderStatus::Pending
+                                && $delivery?->status === \App\Enums\DeliveryStatus::Pending)
+
+                                <form method="POST"
+                                    action="{{ route('client.orders.cancel', ['order' => $selectedOrder->id]) }}"
+                                    onsubmit="return window.confirm(@js(__('Are you sure you want to cancel this order?')))">
+
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <x-ui.button
+                                        variant="ghost"
+                                        size="sm"
+                                        type="submit"
+                                        class="!bg-danger-soft !text-danger hover:opacity-80"
+                                    >
+                                        {{ __('Cancel order') }}
+                                    </x-ui.button>
+
+                                </form>
+
+                            @endif
                         </div>
 
                     </div>
