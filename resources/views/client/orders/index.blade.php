@@ -64,9 +64,9 @@
 
             <div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
 
-                {{-- Order list --}}
+                {{-- Order list: beside the order on wide screens, under it on phones --}}
                 <nav aria-label="{{ __('Order history') }}"
-                    class="space-y-3">
+                    class="order-last space-y-3 lg:order-none">
 
                     @foreach ($orders as $order)
 
@@ -195,10 +195,9 @@
                                     @method('PATCH')
 
                                     <x-ui.button
-                                        variant="ghost"
+                                        variant="danger"
                                         size="sm"
                                         type="submit"
-                                        class="!bg-danger-soft !text-danger hover:opacity-80"
                                     >
                                         {{ __('Cancel order') }}
                                     </x-ui.button>

@@ -172,7 +172,8 @@ class InvoiceTest extends TestCase
         $this->actingAs($admin)
             ->get(route('client.invoices.show', $invoice))
             ->assertOk()
-            ->assertSee($invoice->invoice_number);
+            ->assertSee($invoice->invoice_number)
+            ->assertSee(route('admin.orders.index'), false);
     }
 
     public function test_order_page_links_to_the_invoice(): void

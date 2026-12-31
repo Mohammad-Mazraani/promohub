@@ -287,6 +287,15 @@ class OrderHistoryTest extends TestCase
             );
     }
 
+    public function test_customer_can_reach_the_orders_from_the_dashboard(): void
+    {
+        $this->actingAs($this->client())
+            ->get(route('client.dashboard'))
+            ->assertOk()
+            ->assertSee(route('client.orders.index'), false)
+            ->assertSee(route('catalogue.index'), false);
+    }
+
     public function test_footer_contains_order_history_link(): void
     {
         $this->actingAs($this->client())
