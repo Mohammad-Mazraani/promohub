@@ -8,6 +8,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Vendor\DashboardController as VendorDashboardController;
 use App\Http\Controllers\Vendor\PromotionController;
 use App\Http\Controllers\Vendor\ShopProfileController;
 use App\Http\Controllers\Client\CartController;
@@ -74,7 +75,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
 });
 
 Route::middleware(['auth', 'verified', 'role:vendor'])->prefix('vendor')->name('vendor.')->group(function () {
-    Route::view('/dashboard', 'vendor.dashboard')->name('dashboard');
+    // US-29: dashboard with the sales report
+    Route::get('/dashboard', [VendorDashboardController::class, 'index'])->name('dashboard');
 
     // US-11: Store profile
     Route::get('/shop', [ShopProfileController::class, 'edit'])->name('shop.edit');
