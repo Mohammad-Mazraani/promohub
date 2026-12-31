@@ -20,6 +20,11 @@
         <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-ui px-3 py-2.5 text-sm font-semibold text-ink-2 hover:bg-surface-2">
             <x-ui.icon name="chart" class="h-[18px] w-[18px]" />{{ __('Dashboard') }}
         </a>
+        @if ($user->isClient())
+            <a href="{{ route('client.orders.index') }}" class="flex items-center gap-2.5 rounded-ui px-3 py-2.5 text-sm font-semibold text-ink-2 hover:bg-surface-2">
+                <x-ui.icon name="package" class="h-[18px] w-[18px]" />{{ __('My orders') }}
+            </a>
+        @endif
         <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 rounded-ui px-3 py-2.5 text-sm font-semibold text-ink-2 hover:bg-surface-2">
             <x-ui.icon name="user" class="h-[18px] w-[18px]" />{{ __('Profile') }}
         </a>

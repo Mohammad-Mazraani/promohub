@@ -129,6 +129,15 @@
             :subtitle="__('View and print your order invoice.')"
         >
             <x-slot:actions>
+                @if (auth()->user()->isAdmin())
+                    <x-ui.button variant="secondary" :href="route('admin.orders.index')">
+                        {{ __('Back to orders') }}
+                    </x-ui.button>
+                @else
+                    <x-ui.button variant="secondary" :href="route('client.orders.index', ['order' => $invoice->order_id])">
+                        {{ __('Back to order') }}
+                    </x-ui.button>
+                @endif
                 <x-ui.button
                     type="button"
                     onclick="window.print()"
