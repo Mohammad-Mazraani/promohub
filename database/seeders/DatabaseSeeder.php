@@ -60,8 +60,8 @@ class DatabaseSeeder extends Seeder
         $this->promotion($vendorB, $categories['Clothing'], 'Cotton T-Shirt', 20, 15, 50);
         $this->promotion($vendorB, $categories['Beauty'], 'Perfume 100ml', 90, 35, 12);
 
-        // ---- Pictures for the promotions and shops above ----
-        $this->call(DemoImagesSeeder::class);
+        // ---- A third shop with food deals, then the pictures of all demo deals and shops ----
+        $this->call(DemoFoodSeeder::class);
     }
 
     private function user(string $name, string $email, string $role): User
