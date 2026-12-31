@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PromotionController as AdminPromotionController;
@@ -47,7 +48,8 @@ Route::get('/dashboard', function (Request $request) {
 })->middleware(['auth', 'verified'])->name('dashboard');
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+    // US-29: dashboard with the sales report
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     // Category management
     Route::resource('categories', CategoryController::class)->except(['show']);
     // US-07 Vendor approvals
