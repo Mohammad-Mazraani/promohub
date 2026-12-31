@@ -20,10 +20,11 @@
                 <a href="{{ route('catalogue.index', ['sort' => 'ending']) }}" class="text-ink-2 hover:text-ink">{{ __('Ending soon') }}</a>
             </nav>
 
-            <form role="search" action="#" class="relative min-w-0 flex-[1_1_280px]">
+            <form role="search" method="GET" action="{{ route('catalogue.index') }}" class="relative min-w-0 flex-[1_1_280px]">
                 <label for="site-search" class="sr-only">{{ __('Search') }}</label>
                 <x-ui.icon name="search" class="pointer-events-none absolute start-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
-                <input id="site-search" type="search" name="q" placeholder="{{ __('Search promotions, vendors…') }}"
+                <input id="site-search" type="search" name="q" placeholder="{{ __('Search promotions, vendors…') }}" maxlength="100"
+                       value="{{ request()->routeIs('catalogue.index') && is_string(request()->query('q')) ? request()->query('q') : '' }}"
                        class="h-11 w-full rounded-ui border border-line bg-surface-2 pe-3.5 ps-11 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40">
             </form>
 

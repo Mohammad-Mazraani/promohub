@@ -15,6 +15,7 @@ class CatalogueRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'q' => ['nullable', 'string', 'max:100'],
             'category' => ['nullable', 'string', 'max:120'],
             'vendor' => ['nullable', 'string', 'max:255'],
             'min_discount' => ['nullable', 'integer', 'min:0', 'max:100'],
