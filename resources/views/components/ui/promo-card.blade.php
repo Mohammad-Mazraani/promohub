@@ -1,12 +1,12 @@
 @props(['promotion'])
 
 {{-- One promotion in a grid (home, catalogue, shop page). Expects ->vendor and ->category loaded. --}}
-<article {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-sm']) }}>
-    <a href="{{ route('promotions.show', $promotion) }}" class="relative block" tabindex="-1" aria-hidden="true">
+<article {{ $attributes->merge(['class' => 'group flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-sm transition duration-200 hover:border-primary hover:shadow-lg motion-safe:hover:-translate-y-1']) }}>
+    <a href="{{ route('promotions.show', $promotion) }}" class="relative block overflow-hidden" tabindex="-1" aria-hidden="true">
         @if ($promotion->image_path)
-            <img src="{{ asset('storage/'.$promotion->image_path) }}" alt="" class="h-[180px] w-full object-cover">
+            <img src="{{ asset('storage/'.$promotion->image_path) }}" alt="" loading="lazy" class="h-[200px] w-full object-cover transition duration-300 motion-safe:group-hover:scale-105">
         @else
-            <div class="flex h-[180px] items-center justify-center bg-primary-soft text-primary-strong">
+            <div class="flex h-[200px] items-center justify-center bg-primary-soft text-primary-strong">
                 <x-ui.icon name="tag" class="h-12 w-12" />
             </div>
         @endif

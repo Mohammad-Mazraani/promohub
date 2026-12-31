@@ -59,6 +59,9 @@ class DatabaseSeeder extends Seeder
         $this->promotion($vendorB, $categories['Clothing'], 'Winter Jacket', 120, 40, 8, true);
         $this->promotion($vendorB, $categories['Clothing'], 'Cotton T-Shirt', 20, 15, 50);
         $this->promotion($vendorB, $categories['Beauty'], 'Perfume 100ml', 90, 35, 12);
+
+        // ---- Pictures for the promotions and shops above ----
+        $this->call(DemoImagesSeeder::class);
     }
 
     private function user(string $name, string $email, string $role): User
