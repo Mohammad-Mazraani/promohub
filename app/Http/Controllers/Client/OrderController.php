@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Enums\DeliveryStatus;
 use App\Enums\OrderStatus;
+use App\Enums\PromotionStatus;
 use App\Models\Promotion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -91,10 +92,20 @@ class OrderController extends Controller
             }
 
             foreach ($promotions as $promotion) {
+                // promotions:expire marks a sold-out promotion as expired.
+                // With stock again and time left, it can be sold again.
+                $wasSoldOut = $promotion->stock_quantity === 0
+                    && $promotion->status === PromotionStatus::Expired
+                    && $promotion->end_date->isFuture();
+
                 $promotion->increment(
                     'stock_quantity',
                     $quantities->get($promotion->id)
                 );
+
+                if ($wasSoldOut) {
+                    $promotion->update(['status' => PromotionStatus::Active]);
+                }
             }
 
             $cancelledAt = now();

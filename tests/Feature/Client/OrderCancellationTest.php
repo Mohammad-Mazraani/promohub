@@ -306,6 +306,37 @@ class OrderCancellationTest extends TestCase
         );
     }
 
+    public function test_promotion_expired_by_the_scheduler_for_no_stock_is_active_again(): void
+    {
+        $client = $this->client();
+        $promotion = $this->promotion(['stock_quantity' => 2]);
+        $order = $this->checkout($client, [[$promotion, 2]]);
+
+        $this->artisan('promotions:expire')->assertSuccessful();
+        $this->assertSame(PromotionStatus::Expired, $promotion->refresh()->status);
+
+        $this->cancel($client, $order)->assertSessionHas('success');
+
+        $this->assertSame(2, $promotion->refresh()->stock_quantity);
+        $this->assertSame(PromotionStatus::Active, $promotion->status);
+        $this->assertTrue(Promotion::visible()->whereKey($promotion->id)->exists());
+    }
+
+    public function test_promotion_expired_by_its_end_date_stays_expired(): void
+    {
+        $client = $this->client();
+        $promotion = $this->promotion(['stock_quantity' => 2]);
+        $order = $this->checkout($client, [[$promotion, 2]]);
+
+        $promotion->update(['end_date' => now()->subMinute()]);
+        $this->artisan('promotions:expire')->assertSuccessful();
+
+        $this->cancel($client, $order)->assertSessionHas('success');
+
+        $this->assertSame(2, $promotion->refresh()->stock_quantity);
+        $this->assertSame(PromotionStatus::Expired, $promotion->status);
+    }
+
     public function test_ended_promotion_remains_hidden_after_stock_restoration(): void
     {
         $client = $this->client();
